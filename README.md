@@ -18,7 +18,7 @@ Then go to http://localhost:8000. Three.js and the fonts load from the web, so y
 
 ## Real artwork
 
-The murals and the Tower Lawn monument are original stand-ins at about the real size and place, because the real works belong to their artists. If you get an artist's permission, put the images in an `art/` folder and name them in `ART` near the end of `campus.js`, for example `filipino1:"art/filipino-1.jpg"`. `statue` takes a cut-out PNG and is shown 6.7 m tall.
+The murals, arch tiles and Tower Lawn monument are original stand-ins, because the real works belong to their artists: Rigo 23 (Victory Salute), Judy Baca (Arch of Dignity, Equality, and Justice), Francesca "ChiChai" Mateo (Filipino American History Mural) and Eric Vasquez (ArtBox). With permission, you can swap in real images. See `art/README.md`.
 
 ## Go live
 
