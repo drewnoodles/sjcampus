@@ -17,7 +17,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </style>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="3D view of campus. Use W A S D to ride, Shift to go faster, Space to jump, E to get on or off, M for the map."></canvas>
+<canvas id="view" tabindex="0" aria-label="3D view of campus. Use W for throttle, S to brake, A and D to steer, Shift to go faster, Space to jump, E to get on or off, M for the map."></canvas>
 <style>
 #speed{position:fixed;inset:0;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 55%,#fff0 0 5deg,#fff8 5.2deg 5.6deg,#fff0 6deg 11deg);-webkit-mask:radial-gradient(circle at 50% 55%,#0000 45%,#000 95%);mask:radial-gradient(circle at 50% 55%,#0000 45%,#000 95%)}
 #sky{position:fixed;inset:0;pointer-events:none;opacity:0;display:grid;place-items:end center;padding:0 16px 12vh;background:radial-gradient(circle,#0000 40%,#061633cc);color:#fff;text-align:center}
@@ -74,11 +74,11 @@ kbd{font:700 13px/1 Rubik,sans-serif;background:#fff;color:var(--deep);border-ra
   <article id="note" aria-live="polite"><span class="when"></span><h2></h2><p></p><a target="_blank" rel="noopener"></a></article>
   <section id="tcard" aria-live="polite"><div id="thead"><span id="tstep">Guided tour</span><span id="tdist"></span></div><h2 id="ttitle"></h2><p id="ttext"></p><div id="tbtn"><button id="tnext">Skip to next stop</button><button id="tend">End tour</button></div></section>
   <div id="ride" role="status"><kbd>E</kbd><span></span></div>
-  <div id="hint"><span><kbd>W A S D</kbd>ride</span><span><kbd>Shift</kbd>go fast</span><span><kbd>Space</kbd>jump</span><span><kbd>E</kbd>get on or off</span><span><kbd>drag</kbd>look around</span></div>
+  <div id="hint"><span><kbd>W</kbd>throttle</span><span><kbd>S</kbd>brake</span><span><kbd>A D</kbd>steer</span><span><kbd>Shift</kbd>go fast</span><span><kbd>Space</kbd>jump</span><span><kbd>E</kbd>get on or off</span><span><kbd>drag</kbd>look around</span></div>
   <div id="gauge"><b id="mph">0</b><br>mph</div>
   <canvas id="mini" width="336" height="336" aria-hidden="true"></canvas>
   <div id="stick"><i></i></div>
-  <div id="touch"><button id="tboost">Push</button><button id="thop">Jump</button><button id="tride">Ride</button></div>
+  <div id="touch"><button id="tboost">Fast</button><button id="thop">Jump</button><button id="tride">Ride</button></div>
 </div>
 <div id="sky"><b></b></div>
 
@@ -106,7 +106,7 @@ kbd{font:700 13px/1 Rubik,sans-serif;background:#fff;color:var(--deep);border-ra
 </style>
 <main id="start">
   <h1>Paseo<br>Scoot</h1>
-  <p>Scoot or cycle around San José State. Ride up to a parked scooter or bike to hop on, stop beside a landmark to read what happened there, or open the map and drop in anywhere.</p>
+  <p>Scoot or cycle around San José State. Ride up to a parked electric scooter or bike to hop on, stop beside a landmark to read what happened there, or open the map and drop in anywhere.</p>
   <div id="load" role="status"><div id="track"><i id="fill"></i></div><span id="doing">Loading the campus</span></div>
   <div id="who" role="group" aria-label="Choose your rider"><span>Your rider</span><button data-r="male" aria-pressed="true">Male</button><button data-r="female" aria-pressed="false">Female</button></div>
   <div id="gos"><button id="go" hidden>Start riding</button><button id="gotour" hidden>Take the guided tour</button></div>
