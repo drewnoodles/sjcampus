@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Paseo Skate</title>
-<meta name="claude:search" content="A 3D browser game: ride a skateboard, scooter or bike around the San José State University campus. Open the map, click a place, and the camera flies up over campus and drops you there. History notes appear beside landmarks. Realistic sunny look with real materials, shadows and trees, plus a night mode. An unofficial campus explorer and virtual tour.">
+<title>Paseo Scoot</title>
+<meta name="claude:search" content="A 3D browser game: ride a scooter or bike around the San José State University campus. Open the map, click a place, and the camera flies up over campus and drops you there. History notes appear beside landmarks. Realistic sunny look with real materials, shadows and trees, plus a night mode. An unofficial campus explorer and virtual tour.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Titan+One&display=swap">
 <style>
@@ -91,8 +91,8 @@ kbd{font:700 13px/1 Rubik,sans-serif;background:#fff;color:var(--deep);border-ra
 #start small button,#start small a{color:inherit;text-decoration:underline}
 </style>
 <main id="start">
-  <h1>Paseo<br>Skate</h1>
-  <p>Skate, scoot or cycle around San José State. Look for the markers to find a ride, stop by the gold beacons to read what happened there, or open the map and drop in anywhere.</p>
+  <h1>Paseo<br>Scoot</h1>
+  <p>Scoot or cycle around San José State. Look for the markers to find a ride, stop by the gold beacons to read what happened there, or open the map and drop in anywhere.</p>
   <div id="load" role="status"><div id="track"><i id="fill"></i></div><span id="doing">Loading the campus</span></div>
   <button id="go" hidden>Start riding</button>
   <small>Fan-made and unofficial, not affiliated with SJSU. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. <button id="bsrc">How it was made</button></small>
@@ -123,7 +123,7 @@ dialog::backdrop{background:#0b2350cc}
 @media(max-width:720px){#mbody{grid-template-columns:1fr;grid-template-rows:1fr 34%}.bar span{display:none}.bar h2{flex:1}}
 </style>
 <dialog id="map" aria-labelledby="mt">
-  <div class="bar"><h2 id="mt">Campus map</h2><span>Click anywhere to go there. Pink, teal and orange dots are rides. Drag to move, scroll to zoom.</span><button id="mclose" aria-label="Close map">Close</button></div>
+  <div class="bar"><h2 id="mt">Campus map</h2><span>Click anywhere to go there. Teal and orange dots are rides. Drag to move, scroll to zoom.</span><button id="mclose" aria-label="Close map">Close</button></div>
   <div id="mbody"><div id="mwrap"><canvas id="mc"></canvas><div id="zoom"><button aria-label="Zoom in" id="zin">+</button><button aria-label="Zoom out" id="zout">−</button></div></div><nav id="mlist" aria-label="Landmarks"></nav></div>
 </dialog>
 <dialog id="src" aria-labelledby="st">

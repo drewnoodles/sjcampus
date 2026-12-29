@@ -1,6 +1,6 @@
-# Paseo Skate
+# Paseo Scoot
 
-A 3D San José State campus you can explore by skateboard, scooter, bike or on foot, in the browser. Fan-made and not affiliated with SJSU.
+A 3D San José State campus you can explore by scooter, bike or on foot, in the browser. Fan-made and not affiliated with SJSU.
 
 ## Run it
 
