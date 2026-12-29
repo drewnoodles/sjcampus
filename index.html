@@ -40,6 +40,15 @@ kbd{font:700 13px/1 Rubik,sans-serif;background:#fff;color:var(--deep);border-ra
 #note p{margin-top:8px}
 #note a{display:inline-block;margin-top:8px;color:var(--blue);font-size:14px;font-weight:500;pointer-events:auto}
 #note .when{display:inline-block;background:var(--gold);border-radius:6px;padding:1px 9px;font-weight:700;margin:0 0 8px}
+#tcard{left:20px;top:84px;width:min(360px,calc(100vw - 32px));background:var(--paper);border-radius:16px;padding:14px 16px;box-shadow:0 6px 0 #0b235040;display:none}
+#tcard.on{display:block}
+#thead{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
+#tstep{background:var(--gold);border-radius:6px;padding:1px 9px}
+#tcard h2{font:400 21px/1.15 "Titan One",Rubik,sans-serif;color:var(--blue);margin-top:8px;text-wrap:balance}
+#ttext{margin-top:6px;font-size:15px;max-height:32vh;overflow:auto;pointer-events:auto}#ttext:empty{display:none}
+#tbtn{display:flex;gap:8px;margin-top:12px}
+#tbtn button{min-height:44px;padding:0 14px;border-radius:11px;font-weight:700;background:var(--blue);color:#fff}#tend{background:#e8e0cd!important;color:var(--deep)!important}
+.touch #tcard{top:118px;padding:11px 13px}.touch #ttext{max-height:17vh;font-size:14px}
 #hint{left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:16px;color:#fff;background:var(--deep);border-radius:12px;padding:9px 14px;white-space:nowrap;font-size:14px;transition:opacity .5s}
 #ride{left:50%;bottom:74px;transform:translate(-50%,16px);background:#fff;color:var(--deep);border-radius:14px;padding:10px 16px;font-weight:700;opacity:0;transition:opacity .2s,transform .2s;text-align:center;max-width:min(92vw,420px)}
 #ride.on{opacity:1;transform:translate(-50%,0)}
@@ -54,15 +63,16 @@ kbd{font:700 13px/1 Rubik,sans-serif;background:#fff;color:var(--deep);border-ra
 .touch #note{bottom:auto;top:124px;transform:translateY(calc(-100% - 140px));padding:14px 16px;font-size:15px}
 .touch #note.on{transform:none}
 @media(max-width:1180px){#hint{bottom:auto;top:70px}}
-@media(max-width:720px){#place b{font-size:19px}#tools button{padding:0 11px;font-size:14px}#tools kbd{display:none}#mini{width:120px;height:120px}#gauge{right:144px}#hint{display:none}#place{left:16px;top:68px}#place b{max-width:80vw}#tools{left:12px;right:12px;justify-content:space-between}}
+@media(max-width:720px){#place b{font-size:19px}#tools button{padding:0 11px;font-size:14px}#tools kbd{display:none}#mini{width:120px;height:120px}#gauge{right:144px}#hint{display:none}#place{left:16px;top:68px}#place b{max-width:80vw}#tools{left:12px;right:12px;flex-wrap:wrap;gap:6px}#place{top:122px}#tcard,.touch #tcard{top:172px;left:12px}.touch #note{top:172px}.touch #note:not(.on){transform:translateY(calc(-100% - 220px))}}
 </style>
 <div id="speed"></div>
 <div id="hud" hidden>
   <div id="place"><b id="where">Tower Lawn</b><span id="found">0 stories found</span></div>
   <div id="tools">
-    <button id="bmap"><kbd>M</kbd>Map</button><button id="bride"><kbd>E</kbd><span id="rlabel">Get off</span></button><button id="bnight"><kbd>N</kbd><span id="nlabel">Night</span></button><button id="bsound" aria-pressed="false">Sound off</button>
+    <button id="bmap"><kbd>M</kbd>Map</button><button id="bride"><kbd>E</kbd><span id="rlabel">Get off</span></button><button id="bnight"><kbd>N</kbd><span id="nlabel">Night</span></button><button id="bchar" title="Switch rider"><kbd>C</kbd><span id="clabel">Male</span></button><button id="btour"><kbd>T</kbd><span>Tour</span></button><button id="bsound" aria-pressed="false">Sound off</button>
   </div>
   <article id="note" aria-live="polite"><span class="when"></span><h2></h2><p></p><a target="_blank" rel="noopener"></a></article>
+  <section id="tcard" aria-live="polite"><div id="thead"><span id="tstep">Guided tour</span><span id="tdist"></span></div><h2 id="ttitle"></h2><p id="ttext"></p><div id="tbtn"><button id="tnext">Skip to next stop</button><button id="tend">End tour</button></div></section>
   <div id="ride" role="status"><kbd>E</kbd><span></span></div>
   <div id="hint"><span><kbd>W A S D</kbd>ride</span><span><kbd>Shift</kbd>go fast</span><span><kbd>Space</kbd>jump</span><span><kbd>E</kbd>get on or off</span><span><kbd>drag</kbd>look around</span></div>
   <div id="gauge"><b id="mph">0</b><br>mph</div>
@@ -77,6 +87,10 @@ kbd{font:700 13px/1 Rubik,sans-serif;background:#fff;color:var(--deep);border-ra
 #start h1{font:400 clamp(52px,10vw,124px)/.9 "Titan One",Rubik,sans-serif;color:var(--gold);text-shadow:0 .05em 0 #0a4bab}
 #start p{max-width:33em;margin:20px 0;font-size:18px}
 #go{background:var(--gold);color:var(--deep);font:400 24px/1 "Titan One",Rubik,sans-serif;border-radius:16px;padding:18px 34px;box-shadow:0 6px 0 #b97a00}
+#gos{display:flex;flex-wrap:wrap;gap:14px}
+#gotour{background:#fff;color:var(--deep);font:700 18px/1 Rubik,sans-serif;border-radius:16px;padding:0 26px;min-height:60px}
+#who{display:none;align-items:center;gap:8px;margin:0 0 20px}.ready #who{display:flex}#who span{font-weight:500;margin-right:4px}
+#who button{min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;background:#ffffff26;color:#fff}#who button[aria-pressed=true]{background:#fff;color:var(--deep)}
 #go:hover{transform:translateY(2px);box-shadow:0 4px 0 #b97a00}
 #start small{display:block;margin-top:26px;font-size:14px;opacity:.9;max-width:44em}
 #load{width:min(420px,80vw);margin-top:4px}
@@ -92,9 +106,10 @@ kbd{font:700 13px/1 Rubik,sans-serif;background:#fff;color:var(--deep);border-ra
 </style>
 <main id="start">
   <h1>Paseo<br>Scoot</h1>
-  <p>Scoot or cycle around San José State. Look for the markers to find a ride, stop by the gold beacons to read what happened there, or open the map and drop in anywhere.</p>
+  <p>Scoot or cycle around San José State. Ride up to a parked scooter or bike to hop on, stop beside a landmark to read what happened there, or open the map and drop in anywhere.</p>
   <div id="load" role="status"><div id="track"><i id="fill"></i></div><span id="doing">Loading the campus</span></div>
-  <button id="go" hidden>Start riding</button>
+  <div id="who" role="group" aria-label="Choose your rider"><span>Your rider</span><button data-r="male" aria-pressed="true">Male</button><button data-r="female" aria-pressed="false">Female</button></div>
+  <div id="gos"><button id="go" hidden>Start riding</button><button id="gotour" hidden>Take the guided tour</button></div>
   <small>Fan-made and unofficial, not affiliated with SJSU. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. <button id="bsrc">How it was made</button></small>
   <aside id="cred" aria-label="Sources"><h2>Where the facts come from</h2><ul id="credits"></ul></aside>
 </main>
